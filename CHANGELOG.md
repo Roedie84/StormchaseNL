@@ -5,6 +5,12 @@ Alle noemenswaardige wijzigingen aan dit project staan hier.
 Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 en het project gebruikt [semantische versienummers](https://semver.org/lang/nl/).
 
+## [0.66.0] — 2026-12-10
+
+### Gewijzigd
+
+- **Geen waarschuwingen meer voor hoog water en overstroming.** Ruud 10-12: "Hoogwater meldingen uit, slaat nergens op". Rijkswaterstaat geeft via MeteoAlarm waarschuwingen voor hoog water in de rivieren en overstroming van uiterwaarden (typecodes 7 en 12, of de termen "coastal event" en "flooding"). Die zeggen niets over het weer op je plek en tellen niet meer mee voor het waarschuwingsniveau, de lijst of de meldingen. Regen met wateroverlast (type 13) blijft wel meetellen.
+
 ## [0.65.0] — 2026-12-10
 
 ### Opgelost

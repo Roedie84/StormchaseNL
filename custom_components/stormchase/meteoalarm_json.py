@@ -27,9 +27,9 @@ import re
 from datetime import datetime, timezone
 
 try:
-    from .taal import vertaal_soort
+    from .taal import is_waterwaarschuwing, vertaal_soort
 except ImportError:  # in de tests zonder pakketstructuur
-    from taal import vertaal_soort
+    from taal import is_waterwaarschuwing, vertaal_soort
 
 JSON_URL = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-"
 
@@ -169,6 +169,11 @@ def waarschuwingen(data, nu: datetime) -> list[dict]:
         engels = next((i for i in infos if isinstance(i, dict)
                        and str(i.get("language") or "").lower().startswith("en")), info)
         oorspronkelijk = engels.get("event") or info.get("event")
+        # 0.66.0: hoog water en overstroming (Rijkswaterstaat) tellen niet mee.
+        if is_waterwaarschuwing(oorspronkelijk) or is_waterwaarschuwing(
+            _parameter(info, "awareness_type")
+        ):
+            continue
         kleur, rang = niveau
         uit.append({
             "titel": info.get("headline") or oorspronkelijk,

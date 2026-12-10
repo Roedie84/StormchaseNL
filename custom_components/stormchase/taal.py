@@ -110,6 +110,18 @@ def soort_uit_code(soort: str | None) -> str | None:
     return SOORT_PER_TYPE.get(int(m.group(1) or m.group(2)))
 
 
+# 0.66.0: waterwaarschuwingen (Rijkswaterstaat: hoog water en overstroming
+# langs rivieren en kust) zeggen niets over het weer op je plek. Ruud 10-12:
+# "Hoogwater meldingen uit, slaat nergens op". Regen met wateroverlast
+# (type 13) blijft wel staan: dat is weer.
+WATER_SOORTEN = frozenset({"hoog water", "overstroming", "kustweer", "overstroming aan de kust"})
+
+
+def is_waterwaarschuwing(soort: str | None) -> bool:
+    """Gaat deze waarschuwing over hoog water of overstroming?"""
+    return vertaal_soort(soort) in WATER_SOORTEN if soort else False
+
+
 def hoofdletter(tekst: str | None) -> str | None:
     """Zet alleen de eerste letter om naar een hoofdletter.
 

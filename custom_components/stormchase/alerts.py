@@ -45,7 +45,7 @@ from .const import (
 from .coordinator import LocationMixin
 from .herpoging import HerpogingMixin
 from .verouderd import VerouderdMixin
-from .taal import vertaal_soort
+from .taal import is_waterwaarschuwing, vertaal_soort
 from .herstart import gemeld_naar_opslag, gemeld_uit_opslag
 from .knmi_api import poging
 from .knmi_grid import KNMI_REGIOS, in_nederland_grof, regio_uit_geocode, verwachtingscel
@@ -279,6 +279,10 @@ class AlertCoordinator(HerpogingMixin, VerouderdMixin, LocationMixin, DataUpdate
         van beide zou je alle waarschuwingen van een heel land krijgen, en dat
         zegt niets over waar jij bent.
         """
+        # 0.66.0: hoog water en overstroming tellen niet mee (Ruud 10-12).
+        if is_waterwaarschuwing(waarschuwing.get("soort_origineel")):
+            return False
+
         gebied = (waarschuwing.get("gebied") or "").lower()
 
         # 0.62.0: "Nederland met uitzondering van ..." noemt geen provincie;
