@@ -11,6 +11,8 @@ gevonden worden dan "rain", anders wordt ijzel gewoon regen.
 
 from __future__ import annotations
 
+import re
+
 # Volgorde is bepalend, dus dit is bewust een lijst en geen dict
 TREFWOORDEN: list[tuple[str, str]] = [
     # Neerslag, van bijzonder naar gewoon
@@ -76,6 +78,38 @@ TREFWOORDEN: list[tuple[str, str]] = [
 ]
 
 
+# 0.65.0: sommige waarschuwingen (Rijkswaterstaat via MeteoAlarm) hebben
+# geen tekst maar alleen de code, bijvoorbeeld
+# "awareness_type=07,awareness_level=2.0". De nummers zijn de vaste soorten
+# van MeteoAlarm. Ruud 10-12: "Code geel maar voor wat?"
+SOORT_PER_TYPE: dict[int, str] = {
+    1: "wind",
+    2: "sneeuw en ijzel",
+    3: "onweer",
+    4: "mist",
+    5: "hoge temperaturen",
+    6: "lage temperaturen",
+    7: "hoog water",
+    8: "bosbrand",
+    9: "lawines",
+    10: "regen",
+    12: "overstroming",
+    13: "regen en wateroverlast",
+}
+
+_TYPE_CODE = re.compile(r"awareness_type\s*[=:]\s*(\d+)|^\s*(\d+)\s*;", re.IGNORECASE)
+
+
+def soort_uit_code(soort: str | None) -> str | None:
+    """Het Nederlandse soort bij een MeteoAlarm-typecode, of None."""
+    if not soort:
+        return None
+    m = _TYPE_CODE.search(soort)
+    if not m:
+        return None
+    return SOORT_PER_TYPE.get(int(m.group(1) or m.group(2)))
+
+
 def hoofdletter(tekst: str | None) -> str | None:
     """Zet alleen de eerste letter om naar een hoofdletter.
 
@@ -106,6 +140,10 @@ def vertaal_soort(soort: str | None) -> str | None:
     """
     if not soort:
         return soort
+
+    uit_code = soort_uit_code(soort)
+    if uit_code:
+        return uit_code
 
     laag = soort.lower().strip()
 

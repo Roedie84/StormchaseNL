@@ -5,6 +5,12 @@ Alle noemenswaardige wijzigingen aan dit project staan hier.
 Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/),
 en het project gebruikt [semantische versienummers](https://semver.org/lang/nl/).
 
+## [0.65.0] — 2026-12-10
+
+### Opgelost
+
+- **Soort waarschuwing bij een kale MeteoAlarm-code.** Ruud 10-12: "Code geel maar voor wat?" De tablet toonde "Code geel voor awareness_type=07,awareness_level=2.0". Waarschuwingen van Rijkswaterstaat komen via MeteoAlarm zonder tekst, alleen met de typecode. Die codes worden nu vertaald: 1 wind, 2 sneeuw en ijzel, 3 onweer, 4 mist, 5 hoge temperaturen, 6 lage temperaturen, 7 hoog water, 8 bosbrand, 9 lawines, 10 regen, 12 overstroming, 13 regen en wateroverlast. Een onbekende code blijft staan zoals hij binnenkomt.
+
 ## [0.64.0] — 2026-11-23
 
 ### Opgelost

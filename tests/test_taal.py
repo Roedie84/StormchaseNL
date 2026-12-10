@@ -67,3 +67,23 @@ def test_onbekende_term_blijft_staan():
 def test_hoofdletter(invoer, verwacht):
     """De ij is een letter, en bestaande hoofdletters blijven staan."""
     assert hoofdletter(invoer) == verwacht
+
+
+@pytest.mark.parametrize(
+    "code,nederlands",
+    [
+        # Ruud 10-12: "Code geel voor awareness_type=07,awareness_level=2.0"
+        ("awareness_type=07,awareness_level=2.0", "hoog water"),
+        ("awareness_type=12,awareness_level=2.0", "overstroming"),
+        ("awareness_type=1,awareness_level=3.0", "wind"),
+        ("awareness_type=3", "onweer"),
+        ("4; fog", "mist"),
+        ("13; rain-flood", "regen en wateroverlast"),
+    ],
+)
+def test_meteoalarm_typecode(code, nederlands):
+    assert vertaal_soort(code) == nederlands
+
+
+def test_onbekende_typecode_blijft_staan():
+    assert vertaal_soort("awareness_type=11,awareness_level=2.0") == "awareness_type=11,awareness_level=2.0"
